@@ -358,3 +358,75 @@ h1, h2, h3 {
   .logo-main { font-size: 1rem; }
   .showcase-container { padding-top: 100px; }
 }
+/* --- Mobile Menu Button --- */
+.mobile-menu-btn {
+  display: none; /* Hidden on desktop */
+  flex-direction: column;
+  justify-content: space-around;
+  width: 30px;
+  height: 21px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 1001;
+}
+
+.bar {
+  width: 100%;
+  height: 3px;
+  background-color: var(--wood-dark);
+  transition: all 0.3s ease;
+}
+
+/* Make bars white when on transparent home hero */
+.navbar.transparent:not(.scrolled) .bar {
+  background-color: var(--cream);
+}
+
+/* Hamburger to X Animation */
+.bar.open:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+.bar.open:nth-child(2) { opacity: 0; }
+.bar.open:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+
+/* --- Mobile Breakpoint (Under 768px) --- */
+@media (max-width: 768px) {
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  .nav-links {
+    position: absolute;
+    top: 100%; /* Sits right under the navbar */
+    left: 0;
+    width: 100%;
+    background: white;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 0;
+    gap: 2rem;
+    transform: translateY(-150%); /* Start hidden above */
+    transition: transform 0.4s ease-in-out;
+    box-shadow: 0 10px 15px rgba(0,0,0,0.1);
+  }
+
+  .nav-links.open {
+    transform: translateY(0); /* Slide down */
+  }
+
+  .nav-links .nav-item {
+    margin: 0;
+    font-size: 1.2rem;
+    color: var(--wood-dark) !important; /* Force dark text on white mobile background */
+  }
+
+  /* When menu is open, make sure navbar background shows */
+  .navbar.menu-active {
+    background: white !important;
+  }
+  
+  .navbar.menu-active .logo-main,
+  .navbar.menu-active .bar {
+    color: var(--wood-dark) !important;
+    background-color: var(--wood-dark);
+  }
+}

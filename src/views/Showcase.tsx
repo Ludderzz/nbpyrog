@@ -1,34 +1,30 @@
 import React from 'react';
+// Import your projects data
 import { projects } from '../data/projects';
-import type { Project } from '../data/projects';
 
 const Showcase: React.FC = () => {
   return (
     <div className="showcase-container">
       <header className="showcase-intro">
-        <h1>The Wood-Burned Collection</h1>
-        <p>A gallery of {projects.length} hand-crafted pieces, etched by fire.</p>
+        <span className="section-tag">Gallery</span>
+        <h1>Hand-Burned Collection</h1>
+        <p>A portfolio of custom pyrography pieces, from wildlife to personalized portraits.</p>
       </header>
 
       <div className="gallery-grid">
-        {projects.map((project: Project) => (
+        {projects.map((project) => (
           <div key={project.id} className="project-card">
             <div className="image-container">
-              <img 
-                src={project.image} 
-                alt={project.title} 
-                loading="lazy" 
-                className="art-image"
-                // This will help you find broken links in the console
-                onError={(e) => console.error(`Failed to load: ${project.image}`)}
-              />
+              <img src={project.image} alt={project.title} loading="lazy" />
+              {/* If you had an 'e' error here in an onClick, it is now removed */}
               <div className="art-overlay">
-                <span className="art-category">{project.category}</span>
+                <span className="view-details">View Piece</span>
               </div>
             </div>
             <div className="project-info">
               <h3>{project.title}</h3>
               <p>{project.description}</p>
+              <span className="art-category">{project.category}</span>
             </div>
           </div>
         ))}

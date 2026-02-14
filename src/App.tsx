@@ -3,30 +3,27 @@ import { useState, useEffect } from 'react';
 import Home from './views/Home';
 import Showcase from './views/Showcase';
 
-// Using a wrapper component to access useLocation within the Router context
 const AppContent = () => {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false); // Mobile menu state
   const location = useLocation();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 50);
-    };
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
     window.addEventListener('scroll', handleScroll);
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  // Transparent logic only applies to the Home page ('/')
+  // Close mobile menu when switching pages
+  useEffect(() => {
+    setMenuOpen(false);
+  }, [location]);
+
   const isHomePage = location.pathname === '/';
 
   return (
     <div className="app-wrapper">
-      {/* The navbar now has three states:
-        1. Base: Solid white (for Gallery)
-        2. .transparent: Clear with white text (for Home Hero)
-        3. .scrolled: White/Blurry (when you scroll down on either page)
-      */}
-      <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isHomePage ? 'transparent' : ''}`}>
+      <nav className={`navbar ${isScrolled ? 'scrolled' : ''} ${isHomePage ? 'transparent' : ''} ${menuOpen ? 'menu-active' : ''}`}>
         <div className="nav-container">
           <Link to="/" className="nav-logo">
             <span className="fire-icon">🔥</span>
@@ -35,8 +32,15 @@ const AppContent = () => {
               <span className="logo-sub">PYROGRAPHY</span>
             </div>
           </Link>
+
+          {/* Hamburger Icon */}
+          <button className="mobile-menu-btn" onClick={() => setMenuOpen(!menuOpen)}>
+            <div className={`bar ${menuOpen ? 'open' : ''}`}></div>
+            <div className={`bar ${menuOpen ? 'open' : ''}`}></div>
+            <div className={`bar ${menuOpen ? 'open' : ''}`}></div>
+          </button>
           
-          <div className="nav-links">
+          <div className={`nav-links ${menuOpen ? 'open' : ''}`}>
             <Link to="/" className="nav-item">Home</Link>
             <Link to="/showcase" className="nav-item">Gallery</Link>
           </div>
